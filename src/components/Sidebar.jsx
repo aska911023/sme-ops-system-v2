@@ -117,7 +117,9 @@ export default function Sidebar() {
   const { profile, signOut, hasPermission } = useAuth()
   const { tenant } = useTenant()
   // org1 = 威士威品牌換皮;其他 org 掉回換皮前的殼(純 CSS override 靠 data-brand 開關)
-  const isWineswee = tenant?.organization_id === 1
+  // 換皮改為顯式開關：只有 VITE_BRAND_WINESWEE=1 時才套用威士威品牌，
+  // 未設定(demo / 一般部署)一律走預設 SME Ops 外觀。
+  const isWineswee = import.meta.env.VITE_BRAND_WINESWEE === '1' && tenant?.organization_id === 1
   useEffect(() => {
     document.documentElement.setAttribute('data-brand', isWineswee ? 'wineswee' : 'default')
   }, [isWineswee])
