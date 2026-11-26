@@ -43,3 +43,9 @@ i18n-missing.txt
 # Removed from GitHub tracking (kept locally)
 /docs/
 /mobile/
+
+# 舊 Vercel 專案連結備份(不進版控)
+.vercel.old-project-backup
+
+.vercel
+.env*
