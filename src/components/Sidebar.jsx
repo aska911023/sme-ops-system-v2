@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
   Building2,
@@ -137,6 +137,12 @@ export default function Sidebar() {
   const [searchQuery, setSearchQuery] = useState('')
   const [openDropdown, setOpenDropdown] = useState(null)
   const dropdownRef = useRef(null)
+  // 下拉面板的實際寬度；定位時要靠它判斷該錨定按鈕還是視窗置中
+  const [dropdownW, setDropdownW] = useState(0)
+  useLayoutEffect(() => {
+    if (!openDropdown) { setDropdownW(0); return }
+    if (dropdownRef.current) setDropdownW(dropdownRef.current.offsetWidth)
+  }, [openDropdown])
   const btnRefs = useRef({})
   // Sidebar tooltip：{ text, rect } or null
   const [tooltip, setTooltip] = useState(null)
@@ -384,11 +390,23 @@ export default function Sidebar() {
     ) || 1
     const centerX = (rect.left + rect.width / 2) / scale
     const topY = rect.bottom / scale + 6
-    // 防止右側溢出：保留 20px 邊距
-    const clampedLeft = Math.max(20, Math.min(centerX, window.innerWidth - 20))
+    const MARGIN = 20
+    const vw = window.innerWidth
+    let left
+    if (dropdownW > vw * 0.6) {
+      // 寬面板(人員組織這類 mega menu)錨在按鈕上會往左溢出、右側留白，改為視窗置中
+      left = vw / 2
+    } else if (dropdownW > 0) {
+      // 窄面板維持錨定按鈕，但用面板半寬做 clamp 才不會貼邊被切
+      const half = dropdownW / 2
+      left = Math.min(Math.max(centerX, MARGIN + half), vw - MARGIN - half)
+    } else {
+      // 首次開啟尚未量到寬度：沿用舊行為，useLayoutEffect 會在繪製前補正
+      left = Math.max(MARGIN, Math.min(centerX, vw - MARGIN))
+    }
     return {
       top: topY,
-      left: clampedLeft,
+      left,
       transform: 'translateX(-50%)',
     }
   }
