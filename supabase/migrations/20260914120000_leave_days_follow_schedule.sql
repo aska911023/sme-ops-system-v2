@@ -281,7 +281,7 @@ BEGIN
   END IF;
 
   RETURN json_build_object('id', new_id);
-END $function$
+END $function$;
 
 
 CREATE OR REPLACE FUNCTION public.create_leave_request(p_employee_id integer, p_type_code text, p_unit text, p_start_date date, p_end_date date, p_start_time time without time zone, p_end_time time without time zone, p_reason text DEFAULT NULL::text, p_attachment_count integer DEFAULT 0, p_maternity_type text DEFAULT NULL::text)
@@ -503,5 +503,5 @@ BEGIN
   ) RETURNING * INTO v_row;
 
   RETURN v_row;
-END $function$
+END $function$;
 

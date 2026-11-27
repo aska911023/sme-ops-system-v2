@@ -75,7 +75,7 @@ BEGIN
     UPDATE expenses SET current_step = current_step + 1, approver = v_emp.name WHERE id = p_id;
     RETURN json_build_object('ok', true, 'status', '簽核中', 'fully_approved', false, 'advanced_to_step', v_exp.current_step + 1);
   END IF;
-END $function$
+END $function$;
 
 
 CREATE OR REPLACE FUNCTION public.expense_settle_step_advance(p_id integer, p_action text, p_reason text DEFAULT NULL::text)
@@ -193,5 +193,5 @@ BEGIN
     RETURN json_build_object('ok', true, 'status', '核銷中', 'fully_settled', false,
                              'advanced_to_step', v_req.settle_current_step + 1);
   END IF;
-END $function$
+END $function$;
 

@@ -216,7 +216,7 @@ BEGIN
   ) RETURNING * INTO v_row;
 
   RETURN v_row;
-END $function$
+END $function$;
 
 
 CREATE OR REPLACE FUNCTION public.liff_insert_leave_request(p_line_user_id text, p_payload json)
@@ -492,4 +492,4 @@ BEGIN
   END IF;
 
   RETURN json_build_object('id', new_id);
-END $function$
+END $function$;

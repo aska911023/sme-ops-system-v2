@@ -49,3 +49,6 @@ i18n-missing.txt
 
 .vercel
 .env*
+
+# 本機憑證,絕不進版控
+.secrets/

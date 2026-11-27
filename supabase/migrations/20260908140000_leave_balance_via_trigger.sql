@@ -40,7 +40,7 @@ BEGIN
 
   -- 扣額度改由 trigger trg_leave_sync_balance 統一處理(所有核准路徑一致,見 20260908140000)
   RETURN v_result;
-END $function$
+END $function$;
 
 
 CREATE OR REPLACE FUNCTION public.force_approve_request(p_type text, p_id integer, p_reason text, p_actor_id integer DEFAULT NULL::integer)
@@ -128,7 +128,7 @@ BEGIN
 
   RETURN jsonb_build_object('ok', true, 'status', '已核准', 'forced_by', v_caller.name,
     'was_rejected', (v_status = '已駁回' OR COALESCE(btrim(v_prev_rej),'') <> ''));
-END $function$
+END $function$;
 
 
 -- 假勤額度改由單一 trigger 維護:任何路徑(網頁/LIFF/簽核鏈/強制通過)核准→扣、退回/取消/撤回→退。
